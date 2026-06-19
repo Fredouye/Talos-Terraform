@@ -52,7 +52,8 @@ provider "vault" {
 #     vsphere_password="..." \
 #     rancher_token="token-xxxxx:..." \
 #     minio_access_key="..." \
-#     minio_secret_key="..."
+#     minio_secret_key="..." \
+#     trusted_root_ca=@root-ca.pem   # optional — enterprise CA root PEM bundle
 
 data "vault_kv_secret_v2" "config" {
   mount = "kv"

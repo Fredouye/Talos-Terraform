@@ -88,7 +88,7 @@ variable "nic_mac_prefix" {
 # each cluster gets a unique, collision-resistant set without manual assignment.
 # VMware manual MAC range: 00:50:56:00:00:00 – 00:50:56:3F:FF:FF.
 locals {
-  _mac_hash = md5(var.cluster_name)
+  _mac_hash  = md5(var.cluster_name)
   _mac_byte4 = parseint(substr(local._mac_hash, 0, 2), 16) % 64 # 00-3F
   _mac_byte5 = parseint(substr(local._mac_hash, 2, 2), 16)
 
@@ -152,7 +152,7 @@ variable "cp_schematic_id" {
 #         - siderolabs/util-linux-tools'
 variable "worker_schematic_id" {
   type    = string
-  default = ""  # <-- generate and fill in terraform.tfvars before apply
+  default = "" # <-- generate and fill in terraform.tfvars before apply
 }
 
 # VM sizing — control planes
@@ -192,6 +192,11 @@ variable "longhorn_disk_gb" {
   default     = 100
   description = "Size in GB of the second disk on worker nodes, dedicated to Longhorn storage (/var/lib/longhorn)."
 }
+
+# Trusted roots — the enterprise CA root cert is stored in OpenBao under the
+# `trusted_root_ca` key (kv/talos-dev/config) and read in talos.tf, so there is
+# no Terraform variable for it. See:
+# https://docs.siderolabs.com/talos/v1.13/reference/configuration/security/trustedrootsconfig
 
 # Rancher
 variable "rancher_url" {

@@ -7,6 +7,23 @@ resource "talos_machine_secrets" "this" {
   talos_version = var.talos_version
 }
 
+# Additional enterprise CA root(s) trusted by every node. Emitted as a
+# TrustedRootsConfig document and appended to each machine config below.
+# The PEM bundle is stored in OpenBao under the `trusted_root_ca` key;
+# absent/empty → no patch, default Talos trust store is used.
+locals {
+  _trusted_root_ca = try(data.vault_kv_secret_v2.config.data["trusted_root_ca"], "")
+
+  trusted_root_ca_patches = local._trusted_root_ca == "" ? [] : [
+    yamlencode({
+      apiVersion   = "v1alpha1"
+      kind         = "TrustedRootsConfig"
+      name         = "enterprise-ca"
+      certificates = local._trusted_root_ca
+    })
+  ]
+}
+
 # ─── 2. Control plane machine configurations ──────────────────────────────────
 
 data "talos_machine_configuration" "cp" {
@@ -18,7 +35,7 @@ data "talos_machine_configuration" "cp" {
   talos_version      = var.talos_version
   kubernetes_version = var.kubernetes_version
 
-  config_patches = [
+  config_patches = concat([
     # Patch 1 — v1alpha1 machine config
     yamlencode({
       machine = {
@@ -83,7 +100,7 @@ data "talos_machine_configuration" "cp" {
       auto       = "off"
       hostname   = "${var.cluster_name}-cp-0${count.index + 1}"
     }),
-  ]
+  ], local.trusted_root_ca_patches)
 }
 
 # ─── 3. Worker machine configurations ─────────────────────────────────────────
@@ -97,11 +114,11 @@ data "talos_machine_configuration" "worker" {
   talos_version      = var.talos_version
   kubernetes_version = var.kubernetes_version
 
-  config_patches = [
+  config_patches = concat([
     yamlencode({
       machine = {
         install = {
-          disk  = "/dev/sda"
+          disk = "/dev/sda"
           # Workers use a different schematic — talos-vmtoolsd + iscsi-tools
           # + util-linux-tools for Longhorn support.
           image = "factory.talos.dev/installer/${var.worker_schematic_id}:${var.talos_version}"
@@ -161,7 +178,7 @@ data "talos_machine_configuration" "worker" {
       auto       = "off"
       hostname   = "${var.cluster_name}-wk-0${count.index + 1}"
     }),
-  ]
+  ], local.trusted_root_ca_patches)
 }
 
 # ─── 4. talosctl client configuration ─────────────────────────────────────────
