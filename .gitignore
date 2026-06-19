@@ -13,3 +13,12 @@ ansible/ansible.log
 
 # Claude Code local settings
 .claude/
+.serena/
+
+# Node
+node_modules/
+package.json
+package-lock.json
+
+# Misc
+tinytuya.json
