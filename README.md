@@ -47,13 +47,10 @@ ansible/
 
 ### Collections Ansible
 
+Les collections sont listées dans `ansible/requirements.yml` :
+
 ```bash
-ansible-galaxy collection install \
-  community.general \
-  community.hashi_vault \
-  community.vmware \
-  kubernetes.core \
-  amazon.aws
+ansible-galaxy collection install -r ansible/requirements.yml
 ```
 
 ### Secrets dans OpenBao
