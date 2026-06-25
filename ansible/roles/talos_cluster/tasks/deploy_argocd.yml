@@ -68,9 +68,20 @@
   register: argocd_secret
   no_log: true
 
-- name: Show ArgoCD initial admin password
-  ansible.builtin.debug:
-    msg: "ArgoCD initial admin password: {{ argocd_secret.resources[0].data.password | b64decode }}"
+- name: Store ArgoCD initial admin password in OpenBao
+  community.hashi_vault.vault_kv2_write:
+    url:                "{{ bao_addr }}"
+    auth_method:        token
+    token:              "{{ vault_bao_token }}"
+    engine_mount_point: kv
+    path:               "talos-dev/argocd"
+    data:
+      admin_password: "{{ argocd_secret.resources[0].data.password | b64decode }}"
   when: argocd_secret.resources | length > 0
-  no_log: false
+  no_log: true
+
+- name: Confirm ArgoCD admin password stored
+  ansible.builtin.debug:
+    msg: "ArgoCD admin password saved to OpenBao → kv/talos-dev/argocd (key: admin_password)"
+  when: argocd_secret.resources | length > 0
 
