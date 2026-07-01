@@ -2,12 +2,17 @@
 # Ansible collections required by the talos_cluster role.
 # Install with:  ansible-galaxy collection install -r ansible/requirements.yml
 #
-# Versions are left unpinned to track the latest compatible releases.
-# Pin a specific version with `version: <x.y.z>` if reproducibility matters.
+# Versions are pinned to the latest release of each collection for
+# reproducible installs. Bump these deliberately when upgrading.
 
 collections:
   - name: community.general
+    version: "13.1.0"
   - name: community.hashi_vault
+    version: "7.1.0"
   - name: community.vmware
+    version: "6.2.0"
   - name: kubernetes.core
+    version: "6.4.0"
   - name: amazon.aws
+    version: "11.4.0"
