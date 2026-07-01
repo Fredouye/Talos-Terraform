@@ -1,6 +1,6 @@
 # Talos cluster — Ansible automation
 
-Déploiement complet d'un cluster Kubernetes Talos sur vSphere, piloté par Ansible. Le playbook orchestre : la génération des images Talos via Image Factory, le provisionnement des VMs via Terraform (backend S3/MinIO), et l'installation des composants cluster (MetalLB, ArgoCD, NGINX Ingress Controller).
+Déploiement complet d'un cluster Kubernetes Talos sur vSphere, piloté par Ansible. Le playbook orchestre : la génération des images Talos via Image Factory, le provisionnement des VMs via Terraform (backend S3/MinIO), et l'installation des composants cluster (MetalLB, ArgoCD, NGINX Ingress Controller, cert-manager).
 
 ## Architecture
 
@@ -30,7 +30,8 @@ ansible/
     ├── save_outputs.yml        # Sauvegarde des outputs dans OpenBao
     ├── deploy_metallb.yml      # MetalLB + pool IP L2
     ├── deploy_argocd.yml       # ArgoCD
-    └── deploy_nginx_ingress.yml # F5 NGINX Ingress Controller
+    ├── deploy_nginx_ingress.yml # F5 NGINX Ingress Controller
+    └── deploy_cert_manager.yml # cert-manager
 ```
 
 ## Prérequis
@@ -103,6 +104,7 @@ Tous les paramètres non-sensibles se trouvent dans `group_vars/all/vars.yml` :
 metallb_helm_version: "0.15.3"
 argocd_helm_version:  "9.4.17"
 nginx_helm_version:   "2.5.1"
+cert_manager_helm_version: "v1.16.3"
 ```
 
 ## Utilisation
@@ -120,7 +122,7 @@ ansible-playbook build.yml --tags tfvars
 ansible-playbook build.yml --skip-tags tf_apply,tf_outputs
 
 # Déployer uniquement les composants Helm (infra déjà existante)
-ansible-playbook build.yml --tags metallb,argocd,nginx
+ansible-playbook build.yml --tags metallb,argocd,nginx,cert_manager
 
 # Sauvegarder les outputs Terraform dans OpenBao uniquement
 ansible-playbook build.yml --tags tf_outputs
@@ -151,6 +153,7 @@ Le playbook affiche le plan de destruction et demande une confirmation manuelle 
 10. **MetalLB** — Déploie MetalLB via Helm, configure le pool IP L2 (`metallb_ip_range`) et la L2Advertisement
 11. **ArgoCD** — Déploie ArgoCD via Helm, affiche le mot de passe admin initial
 12. **NGINX Ingress** — Déploie le F5 NGINX Ingress Controller via Helm, attend l'attribution d'une IP LoadBalancer par MetalLB
+13. **cert-manager** — Déploie cert-manager via Helm (chart Jetstack), attend que les pods soient prêts
 
 ## Cluster déployé
 
@@ -161,6 +164,7 @@ Le playbook affiche le plan de destruction et demande une confirmation manuelle 
 | MetalLB | `0.15.3` | `metallb-system` |
 | ArgoCD | `9.4.17` (app `v3.3.6`) | `argocd` |
 | NGINX Ingress | `2.5.1` (app `5.4.1`) | `nginx-ingress` |
+| cert-manager | `v1.16.3` | `cert-manager` |
 
 **Topologie :**
 - 3 control planes : `192.168.3.41–43` — VIP : `192.168.3.40`
