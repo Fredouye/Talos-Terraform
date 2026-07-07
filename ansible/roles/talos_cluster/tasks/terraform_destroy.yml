@@ -86,7 +86,7 @@
     bucket:         "{{ minio_tf_bucket }}"
     object:         "{{ minio_tf_key }}"
     mode:           delobj
-    validate_certs: false
+    validate_certs: "{{ tls_verify }}"
   no_log: true
   ignore_errors: true
 
@@ -98,7 +98,7 @@
     bucket:         "{{ minio_tf_bucket }}"
     object:         "{{ minio_tf_key }}.tflock"
     mode:           delobj
-    validate_certs: false
+    validate_certs: "{{ tls_verify }}"
   no_log: true
   ignore_errors: true
 

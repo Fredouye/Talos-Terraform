@@ -15,7 +15,7 @@ endpoints = {
 access_key = "{{ vault_minio_access_key }}"
 secret_key = "{{ vault_minio_secret_key }}"
 
-insecure                    = true
+insecure                    = {{ 'false' if tls_verify else 'true' }}
 skip_credentials_validation = true
 skip_metadata_api_check     = true
 skip_region_validation      = true

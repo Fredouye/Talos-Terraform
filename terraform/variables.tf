@@ -198,6 +198,15 @@ variable "longhorn_disk_gb" {
 # no Terraform variable for it. See:
 # https://docs.siderolabs.com/talos/v1.13/reference/configuration/security/trustedrootsconfig
 
+# TLS certificate verification toggle for the vSphere and rancher2 providers
+# and the Rancher registration kubectl call. Mirrors tls_verify in
+# ansible/group_vars/all/vars.yml — Ansible passes it through terraform.tfvars.
+# Off by default; enable once the enterprise CA is trusted by the host.
+variable "tls_verify" {
+  type    = bool
+  default = false
+}
+
 # Rancher
 variable "rancher_url" {
   type    = string

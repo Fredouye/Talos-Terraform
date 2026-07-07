@@ -9,6 +9,15 @@ terraform_dir: "{{ playbook_dir }}/../terraform"
 tfvars_path:   "{{ terraform_dir }}/terraform.tfvars"
 tfplan_path:   "{{ terraform_dir }}/tfplan"
 
+# ─── TLS verification ─────────────────────────────────────────────────────────
+# Single switch for TLS certificate verification against lab endpoints
+# (vCenter, MinIO, Rancher). Wired to the community.vmware / amazon.aws
+# modules and passed to Terraform as var.tls_verify.
+# Off by default: lab certificates are not always signed by a CA the
+# automation host trusts. Set to true once the enterprise CA is in the
+# system trust store.
+tls_verify: false
+
 # ─── vSphere ──────────────────────────────────────────────────────────────────
 # vsphere_user and vsphere_password are fetched from OpenBao by Terraform.
 # Store with: bao kv put kv/talos-dev/vsphere username=... password=...

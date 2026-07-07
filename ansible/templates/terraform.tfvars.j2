@@ -3,6 +3,9 @@
 # Source: ansible/templates/terraform.tfvars.j2
 # ==============================================================================
 
+# ─── TLS verification ─────────────────────────────────────────────────────────
+tls_verify = {{ tls_verify | lower }}
+
 # ─── vSphere ──────────────────────────────────────────────────────────────────
 # vsphere_user and vsphere_password are fetched from OpenBao at runtime.
 vsphere_server     = "{{ vsphere_server }}"

@@ -66,7 +66,7 @@ provider "vsphere" {
   user                 = data.vault_kv_secret_v2.config.data["vsphere_username"]
   password             = data.vault_kv_secret_v2.config.data["vsphere_password"]
   vsphere_server       = var.vsphere_server
-  allow_unverified_ssl = true
+  allow_unverified_ssl = !var.tls_verify
 }
 
 provider "talos" {}
@@ -74,5 +74,5 @@ provider "talos" {}
 provider "rancher2" {
   api_url   = var.rancher_url
   token_key = data.vault_kv_secret_v2.config.data["rancher_token"]
-  insecure  = true
+  insecure  = !var.tls_verify
 }

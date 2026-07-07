@@ -40,7 +40,7 @@ resource "null_resource" "rancher_registration" {
 
       kubectl --kubeconfig /tmp/talos-dev-kubeconfig.yaml \
         apply -f "${rancher2_cluster.talos_lab.cluster_registration_token[0].manifest_url}" \
-        --insecure-skip-tls-verify
+        ${var.tls_verify ? "" : "--insecure-skip-tls-verify"}
 
       rm -f /tmp/talos-dev-kubeconfig.yaml
     EOT

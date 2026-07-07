@@ -22,7 +22,7 @@
     hostname:       "{{ vsphere_server }}"
     username:       "{{ vault_vsphere_username }}"
     password:       "{{ vault_vsphere_password }}"
-    validate_certs: false
+    validate_certs: "{{ tls_verify }}"
     datacenter:     "{{ vsphere_datacenter }}"
     name:           "{{ vsphere_template_cp }}"
   register: cp_template_check
@@ -34,7 +34,7 @@
     hostname:       "{{ vsphere_server }}"
     username:       "{{ vault_vsphere_username }}"
     password:       "{{ vault_vsphere_password }}"
-    validate_certs: false
+    validate_certs: "{{ tls_verify }}"
     datacenter:     "{{ vsphere_datacenter }}"
     name:           "{{ vsphere_template_worker }}"
   register: worker_template_check
@@ -88,7 +88,7 @@
     hostname:       "{{ vsphere_server }}"
     username:       "{{ vault_vsphere_username }}"
     password:       "{{ vault_vsphere_password }}"
-    validate_certs: false
+    validate_certs: "{{ tls_verify }}"
     datacenter:     "{{ vsphere_datacenter }}"
     cluster:        "{{ vsphere_cluster }}"
     datastore:      "{{ vsphere_datastore }}"
@@ -106,7 +106,7 @@
     hostname:       "{{ vsphere_server }}"
     username:       "{{ vault_vsphere_username }}"
     password:       "{{ vault_vsphere_password }}"
-    validate_certs: false
+    validate_certs: "{{ tls_verify }}"
     datacenter:     "{{ vsphere_datacenter }}"
     name:           "{{ vsphere_template_cp }}"
     is_template:    true
@@ -142,7 +142,7 @@
     hostname:       "{{ vsphere_server }}"
     username:       "{{ vault_vsphere_username }}"
     password:       "{{ vault_vsphere_password }}"
-    validate_certs: false
+    validate_certs: "{{ tls_verify }}"
     datacenter:     "{{ vsphere_datacenter }}"
     cluster:        "{{ vsphere_cluster }}"
     datastore:      "{{ vsphere_datastore }}"
@@ -160,7 +160,7 @@
     hostname:       "{{ vsphere_server }}"
     username:       "{{ vault_vsphere_username }}"
     password:       "{{ vault_vsphere_password }}"
-    validate_certs: false
+    validate_certs: "{{ tls_verify }}"
     datacenter:     "{{ vsphere_datacenter }}"
     name:           "{{ vsphere_template_worker }}"
     is_template:    true
