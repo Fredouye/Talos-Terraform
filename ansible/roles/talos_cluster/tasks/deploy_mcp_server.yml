@@ -1,0 +1,69 @@
+---
+# ==============================================================================
+# Deploy Kubernetes MCP Server via Helm (OCI chart, ghcr.io/containers)
+# - Ingress NGINX exposé sur {{ mcp_server_fqdn }}
+# - RBAC : ClusterRole dédié avec verbes lecture/écriture explicites sur
+#   toutes les ressources (sans escalate/bind/impersonate), bindé sur le
+#   ServiceAccount du chart
+# ==============================================================================
+
+- name: Create Kubernetes MCP Server namespace
+  kubernetes.core.k8s:
+    kubeconfig: "{{ ansible_env.HOME }}/.kube/talos-dev.yaml"
+    state: present
+    definition:
+      apiVersion: v1
+      kind: Namespace
+      metadata:
+        name: "{{ mcp_server_namespace }}"
+
+- name: Deploy Kubernetes MCP Server Helm chart
+  kubernetes.core.helm:
+    binary_path:       "{{ helm3_binary_path }}"
+    kubeconfig:        "{{ ansible_env.HOME }}/.kube/talos-dev.yaml"
+    name:              kubernetes-mcp-server
+    chart_ref:         "{{ mcp_server_helm_chart }}"
+    chart_version:     "{{ mcp_server_helm_version }}"
+    release_namespace: "{{ mcp_server_namespace }}"
+    create_namespace:  false
+    wait:              true
+    wait_timeout:      5m
+    values:
+      ingress:
+        enabled:   true
+        className: "{{ mcp_server_ingress_class }}"
+        host:      "{{ mcp_server_fqdn }}"
+      rbac:
+        create: true
+        extraClusterRoles:
+          - name: full-access
+            rules:
+              - apiGroups: ["*"]
+                resources: ["*"]
+                verbs: ["get", "list", "watch", "create", "update", "patch", "delete", "deletecollection"]
+        extraClusterRoleBindings:
+          - name: full-access
+            roleRef:
+              name: full-access
+  register: mcp_server_deploy_result
+
+- name: Show Kubernetes MCP Server deploy result
+  ansible.builtin.debug:
+    msg: "Kubernetes MCP Server {{ mcp_server_helm_version }} deployed to namespace {{ mcp_server_namespace }} (http://{{ mcp_server_fqdn }})"
+
+- name: Verify Kubernetes MCP Server pods are running
+  kubernetes.core.k8s_info:
+    kubeconfig: "{{ ansible_env.HOME }}/.kube/talos-dev.yaml"
+    kind:       Pod
+    namespace:  "{{ mcp_server_namespace }}"
+  register: mcp_server_pods
+  until: >
+    mcp_server_pods.resources | length > 0 and
+    mcp_server_pods.resources | selectattr('status.phase', 'equalto', 'Running') | list | length ==
+    mcp_server_pods.resources | length
+  retries: 20
+  delay:   15
+
+- name: Show Kubernetes MCP Server pod names
+  ansible.builtin.debug:
+    msg: "{{ mcp_server_pods.resources | map(attribute='metadata.name') | list }}"

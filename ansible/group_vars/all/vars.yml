@@ -117,3 +117,11 @@ cert_manager_helm_repo:    "https://charts.jetstack.io"
 cert_manager_helm_chart:   "cert-manager"
 cert_manager_helm_version: "v1.16.3"
 cert_manager_namespace:    "cert-manager"
+
+# ─── Kubernetes MCP Server ────────────────────────────────────────────────────
+# Chart OCI (pas de helm repo classique) — https://github.com/containers/kubernetes-mcp-server
+mcp_server_helm_chart:    "oci://ghcr.io/containers/charts/kubernetes-mcp-server"
+mcp_server_helm_version:  "0.1.0"
+mcp_server_namespace:     "kubernetes-mcp-server"
+mcp_server_fqdn:          "mcp.talos.lab.intra"
+mcp_server_ingress_class: "nginx"
