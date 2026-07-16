@@ -50,3 +50,7 @@
 - name: Deploy cert-manager
   ansible.builtin.import_tasks: deploy_cert_manager.yml
   tags: [talos, cert_manager]
+
+- name: Deploy Kubernetes MCP Server
+  ansible.builtin.import_tasks: deploy_mcp_server.yml
+  tags: [talos, mcp]
