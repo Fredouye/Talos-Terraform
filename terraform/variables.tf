@@ -198,6 +198,15 @@ variable "longhorn_disk_gb" {
 # no Terraform variable for it. See:
 # https://docs.siderolabs.com/talos/v1.13/reference/configuration/security/trustedrootsconfig
 
+# Private registry endpoint (host[:port], e.g. "registry.lab.intra:5000") whose
+# TLS cert is signed by the enterprise CA above. Emitted as a RegistryTLSConfig
+# document reusing the OpenBao `trusted_root_ca`. Empty disables the patch. See:
+# https://docs.siderolabs.com/talos/v1.13/reference/configuration/cri/registrytlsconfig
+variable "registry_tls_endpoint" {
+  type    = string
+  default = ""
+}
+
 # TLS certificate verification toggle for the vSphere and rancher2 providers
 # and the Rancher registration kubectl call. Mirrors tls_verify in
 # ansible/group_vars/all/vars.yml — Ansible passes it through terraform.tfvars.

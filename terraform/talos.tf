@@ -22,6 +22,20 @@ locals {
       certificates = local._trusted_root_ca
     })
   ]
+
+  # Trust the same CA for TLS to a private container registry. Skipped unless
+  # both the CA (OpenBao) and var.registry_tls_endpoint (host[:port]) are set.
+  registry_tls_patches = (var.registry_tls_endpoint == "" || local._trusted_root_ca == "") ? [] : [
+    yamlencode({
+      apiVersion = "v1alpha1"
+      kind       = "RegistryTLSConfig"
+      name       = var.registry_tls_endpoint
+      ca         = local._trusted_root_ca
+    })
+  ]
+
+  # All extra machine-config documents appended to every node below.
+  extra_config_patches = concat(local.trusted_root_ca_patches, local.registry_tls_patches)
 }
 
 # ─── 2. Control plane machine configurations ──────────────────────────────────
@@ -100,7 +114,7 @@ data "talos_machine_configuration" "cp" {
       auto       = "off"
       hostname   = "${var.cluster_name}-cp-0${count.index + 1}"
     }),
-  ], local.trusted_root_ca_patches)
+  ], local.extra_config_patches)
 }
 
 # ─── 3. Worker machine configurations ─────────────────────────────────────────
@@ -178,7 +192,7 @@ data "talos_machine_configuration" "worker" {
       auto       = "off"
       hostname   = "${var.cluster_name}-wk-0${count.index + 1}"
     }),
-  ], local.trusted_root_ca_patches)
+  ], local.extra_config_patches)
 }
 
 # ─── 4. talosctl client configuration ─────────────────────────────────────────

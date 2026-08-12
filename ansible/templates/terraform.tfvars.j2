@@ -33,6 +33,7 @@ worker_ips        = {{ worker_ips | tojson }}
 cluster_name       = "{{ cluster_name }}"
 talos_version      = "{{ talos_version }}"
 kubernetes_version = "{{ kubernetes_version }}"
+registry_tls_endpoint = "{{ registry_tls_endpoint }}"
 
 cp_schematic_id     = "{{ cp_schematic_id }}"
 worker_schematic_id = "{{ worker_schematic_id }}"

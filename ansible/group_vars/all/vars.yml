@@ -54,6 +54,10 @@ cluster_name:       "talos-dev"
 talos_version:      "v1.12.2"
 kubernetes_version: "v1.34.1"
 
+# Private registry endpoint (host[:port]) whose TLS cert is signed by the
+# enterprise CA (trusted_root_ca in OpenBao). Empty disables RegistryTLSConfig.
+registry_tls_endpoint: "harbor.lab.intra"
+
 # ─── Talos Image Factory — system extensions ──────────────────────────────────
 # Schematic IDs are generated at runtime by the generate_schematics task.
 # Add or remove extensions here; the IDs will be recomputed automatically.
