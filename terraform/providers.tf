@@ -2,8 +2,9 @@ terraform {
   required_version = ">= 1.15"
 
   backend "s3" {
-    # Backend configuration is injected at init time by Ansible via the
-    # community.general.terraform backend_config parameter.
+    # Backend configuration is injected at init time via a backend.hcl file
+    # rendered by Ansible (templates/backend.hcl.j2), passed with
+    # terraform init -backend-config=backend.hcl.
     # No values are hardcoded here — see terraform_plan.yml.
   }
 

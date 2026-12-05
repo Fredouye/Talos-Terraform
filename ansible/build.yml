@@ -2,21 +2,21 @@
 # ==============================================================================
 # Talos cluster — full lifecycle playbook
 #
-# Usage:
+# Usage (vault password is read from ~/.ansible/vault_pass, see ansible.cfg):
 #   # Full run (generate tfvars, init, plan, apply, save outputs)
-#   ansible-playbook playbook.yml --ask-vault-pass
+#   ansible-playbook build.yml
 #
 #   # Generate tfvars only
-#   ansible-playbook playbook.yml --ask-vault-pass --tags tfvars
+#   ansible-playbook build.yml --tags tfvars
 #
 #   # Skip apply (plan only)
-#   ansible-playbook playbook.yml --ask-vault-pass --skip-tags tf_apply,tf_outputs
+#   ansible-playbook build.yml --skip-tags tf_apply,tf_outputs
 #
 #   # Allow resource destruction (default: blocked by safety check)
-#   ansible-playbook playbook.yml --ask-vault-pass -e tf_allow_destroy=true
+#   ansible-playbook build.yml -e tf_allow_destroy=true
 #
 #   # Save outputs to OpenBao only (cluster already deployed)
-#   ansible-playbook playbook.yml --ask-vault-pass --tags tf_outputs
+#   ansible-playbook build.yml --tags tf_outputs
 #
 # Requirements:
 #   pip install ansible

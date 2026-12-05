@@ -1,7 +1,7 @@
 # vSphere
-# vsphere_user and vsphere_password are fetched from OpenBao at runtime
-# via data.vault_kv_secret_v2.vsphere in providers.tf.
-# Store them with: bao kv put kv/talos-dev/vsphere username=... password=...
+# vsphere_username and vsphere_password are fetched from OpenBao at runtime
+# via data.vault_kv_secret_v2.config in providers.tf (kv/talos-dev/config).
+# See README § "Secrets dans OpenBao" for the bao kv put command.
 
 variable "vsphere_server" {
   type    = string
@@ -125,34 +125,17 @@ variable "kubernetes_version" {
 }
 
 # Schematic IDs from https://factory.talos.dev
-# Control planes: talos-vmtoolsd only
-# Generate with:
-#   curl -sX POST https://factory.talos.dev/schematics \
-#     -H "Content-Type: application/yaml" \
-#     --data-binary '
-#   customization:
-#     systemExtensions:
-#       officialExtensions:
-#         - siderolabs/talos-vmtoolsd'
+# Generated automatically by the Ansible role (generate_schematics.yml) from
+# cp_extensions / worker_extensions in ansible/group_vars/all/vars.yml, then
+# injected into terraform.tfvars. Edit the extension lists there, not here.
 variable "cp_schematic_id" {
   type    = string
   default = "903b2da78f99adef03cbbd4df6714563823f63218508800751560d3bc3557e40"
 }
 
-# Workers: talos-vmtoolsd + iscsi-tools + util-linux-tools (required for Longhorn)
-# Generate with:
-#   curl -sX POST https://factory.talos.dev/schematics \
-#     -H "Content-Type: application/yaml" \
-#     --data-binary '
-#   customization:
-#     systemExtensions:
-#       officialExtensions:
-#         - siderolabs/talos-vmtoolsd
-#         - siderolabs/iscsi-tools
-#         - siderolabs/util-linux-tools'
 variable "worker_schematic_id" {
   type    = string
-  default = "" # <-- generate and fill in terraform.tfvars before apply
+  default = ""
 }
 
 # VM sizing — control planes
@@ -222,5 +205,5 @@ variable "rancher_url" {
   default = "https://rancher.lab.intra"
 }
 # rancher_token is fetched from OpenBao at runtime via
-# data.vault_kv_secret_v2.rancher in providers.tf.
-# Store with: bao kv put kv/talos-dev/rancher token=...
+# data.vault_kv_secret_v2.config in providers.tf (kv/talos-dev/config).
+# See README § "Secrets dans OpenBao" for the bao kv put command.

@@ -44,7 +44,7 @@ ansible/
 | `terraform` ≥ 1.15 | Provisionnement des VMs vSphere |
 | `talosctl` | Optionnel — opérations post-déploiement |
 | `helm3` | Déploiement des charts Helm (chemin : `~/bin/helm3`) |
-| `kubectl` | Vérification manuelle post-déploiement |
+| `kubectl` | Requis par `terraform apply` — provisioners `local-exec` (labellisation des workers dans `talos.tf`, enregistrement Rancher dans `rancher.tf`) |
 
 ### Collections Ansible
 
@@ -64,7 +64,8 @@ bao kv put kv/talos-dev/config \
   vsphere_password="..." \
   rancher_token="token-xxxxx:..." \
   minio_access_key="..." \
-  minio_secret_key="..."
+  minio_secret_key="..." \
+  trusted_root_ca=@root-ca.pem   # optionnel — bundle PEM de la CA d'entreprise
 ```
 
 Le token OpenBao lui-même est stocké dans `group_vars/all/vault.yml` (chiffré ansible-vault) sous la clé `vault_bao_token`.

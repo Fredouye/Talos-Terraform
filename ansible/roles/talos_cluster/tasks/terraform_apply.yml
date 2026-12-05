@@ -1,9 +1,9 @@
 ---
 # ==============================================================================
 # Terraform apply — uses the saved plan file from the plan step.
-# The S3 backend config was already initialised during the plan step via
-# backend_config — apply reuses the cached .terraform directory, so no
-# backend credentials are needed here.
+# The S3 backend config was already initialised during the plan step via the
+# rendered backend.hcl file — apply reuses the cached .terraform directory,
+# so no backend credentials are needed here.
 # ==============================================================================
 
 - name: Terraform apply
